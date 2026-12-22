@@ -89,3 +89,28 @@
 **مسارات 478 اللي ملقيتلهاش اسم مطابق (محتاجة مراجعة سطر بسطر، مش بالضرورة ناقصة):** `/rider/assignments`, `/rider/held`, `/rider/other`, `/rider/pings`, `/rider/progress`, `/rider/route-home-save`, `/rider/trip-decision`, `/rider/work-state`, `/rider/wallet`, `/rider/warehouse-receive`, `/rider/stop-arrive`, `/rider/shift`.
 
 بعضها موجود كدوال مكتوبة في الكود (`stopArrive`, `warehouseReceive`, `claimSupport`, `state`, `courierState`) وبتستخدم مسار مختلف، وبعضها بيتغطى من `state()` اللي بيرجّع الحالة كلها مرة واحدة. المراجعة دي شغل قراءة بس.
+
+### ٨-ب) نتيجة الجرد الحقيقي (كل أسماء العمليات في 18264)
+جمعت كل نصوص أسماء العمليات من `DataApiClient` + `GatewayClient` + `MainActivity` وطابقتها بالمعنى مع مسارات 478:
+
+| مسار 478 | المقابل في 18264 |
+| --- | --- |
+| `/rider/work-state`, `/rider/shift` | `courier_state`, `rider-shift` |
+| `/rider/day-open` | `day-open`, `rider_day_open` |
+| `/rider/shift-start` / `shift-ack` / `shift-end` | `shift-start`, `shift_ack`, `shift_end`, `shift_actual_start`, `rider_shift_start`, `rider_v2_shift_end` |
+| `/rider/shift-card`, `/rider/shift-extension-*` | `rider_shift_card`, `rider_request_shift_extension` |
+| `/rider/assignments` | `assignments` |
+| `/rider/warehouse-receive` | `assignment_warehouse_receive`, `warehouse_receive`, `warehouse_pickup_pending` |
+| `/rider/stop-arrive` | `stop_arrive`, `stops` |
+| `/rider/trip-decision`, `/rider/trip-support-state` | `trip_decision`, `trip_support_decide`, `trip_support_state` |
+| `/rider/wallet`, `/rider/wallet/history` | `wallet_summary`, `wallet_ledger`, `rider_wallet_history` |
+| `/rider/notifications`, `/notifications/mark` | `notifications`, `notification-read-all`, `rider_v2_notifications`, `rider_v2_notification_mark` |
+| `/rider/rating-score` | `rating`, `rating_week`, `rider_weekly_rating_score` |
+| `/rider/success-counter` | `rider_success_counter` |
+| `/rider/periods`, `/movements`, `/period-*`, `/reports` | `rider_accounting_periods`, `rider_period_movements`, `rider_period_archive`, `rider_period_opening`, `rider_report`, `rider_report_receipt` |
+| `/rider/presence`, `/pings` | `rider_presence_report`, `presence` |
+| `/rider/route-home`, `/route-home-save` | `rider_route_snapshot`, `ReturnPoint`, `rider-return` |
+| `/rider/held`, `/rider/other`, `/rider/progress` | بيتغطوا من `courier_state` (`heldReturns`, `stopOrders`) + `progress` |
+| `/rider/locate-pending`, `/locate-respond` | `rider_locate_pending`, `rider_locate_respond` (بناء 006) |
+
+**الخلاصة:** مفيش عملية في 478 من غير مقابل في 18264. الفرق كله في التسمية (الويب بتضرب مسار، والنيتف بيبعت اسم عملية على `/read` و`/action`)، مش في الوظائف. اللي لسه محتاج تأكيد هو **السلوك** مش الوجود: إن كل عملية بتتبعت في نفس اللحظة وبنفس الشروط زي 478.
