@@ -9,6 +9,16 @@ if [ ! -f "$APKTOOL" ]; then
   "$ROOT/tools/get-tools.sh"
 fi
 
+# بوابة الفحص: البناء يتوقف لو الـREADME مش محدّث (قاعدة صاحب المنتج).
+if command -v node >/dev/null 2>&1; then
+  node "$ROOT/scripts/check-readme.mjs" || {
+    echo "البناء مرفوض: الفحص الإجباري (scripts/check-readme.mjs) فشل." >&2
+    exit 1
+  }
+else
+  echo "تنبيه: node مش موجود، فحص الـREADME اتخطى." >&2
+fi
+
 VERSION_CODE="$(grep -E '^  versionCode:' "$ROOT/app/apktool.yml" | awk '{print $2}')"
 VERSION_NAME="$(grep -E '^  versionName:' "$ROOT/app/apktool.yml" | awk '{print $2}')"
 mkdir -p "$ROOT/dist"

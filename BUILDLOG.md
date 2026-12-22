@@ -25,4 +25,6 @@ Format: what was built, why, with what, what came out, how it was checked.
 - code: 7179 of 7198 smali files identical; 19 library files differ only by omitted default field initialisers; zero app-code differences.
 - signature: certificate `845d656b…48b8`, same as the published APK.
 
+**Gate.** `node scripts/check-readme.mjs` passed before this build (code hash `167977c7c59d2205220d5316b578d349456368df502ce1147bf4c9283ce6d750`), and `docs/RIDER-18264-README.md` carries that hash in its change log.
+
 **Not done.** Not installed on any phone, not published to the update channel, nothing touched in production Rider.

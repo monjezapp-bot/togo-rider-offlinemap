@@ -88,6 +88,23 @@ Builds are not byte identical to each other (zip order and dex ordering vary); w
 - **the reference APK is in the repo.** The previous Rider source was lost twice (the signing key in Oct 2026, the build project in Dec 2026). This repo is meant to make that impossible.
 - **signing v1+v2+v3.** Matches the original cert; the extra scheme only widens compatibility.
 
+## Docs (read these first)
+
+- [`docs/RIDER-18264-README.md`](docs/RIDER-18264-README.md) - the app README in the same shape as the official Rider README: what the app does, the technical map, the ten work areas (look, behaviour, how, why, difference from the old app), decisions, traps, build/sign/test, and the mandatory check.
+- [`docs/SCREENS-18264-vs-vc253.md`](docs/SCREENS-18264-vs-vc253.md) - the ten work areas of the official reference (`README-rider-vc253.md`) against this app: present, same behaviour, what differs, what is missing.
+- [`docs/reference/INDEX.md`](docs/reference/INDEX.md) - which reference files exist, what each adds, and what was left out and why. The official look/behaviour reference is [`docs/reference/README-rider-vc253.md`](docs/reference/README-rider-vc253.md).
+
+## The README gate
+
+Tarek's rule: every app has a README describing every screen and why, and any build must be recorded in it; anything removed must be written down too.
+
+```bash
+node scripts/check-readme.mjs            # hashes app/ and checks the README covers it
+node scripts/check-readme.mjs --print-hash
+```
+
+Exit `0` clean, `1` code changed without a new change-log entry (or a screen is undocumented), `2` no change log. `tools/build.sh` runs it first and refuses to build when it fails.
+
 ## Rules for anyone continuing
 
 1. **README gate.** Every build for testing or publishing gets an entry in `BUILDLOG.md` first, saying what changed and why. If the change is not written down, the build does not happen.
