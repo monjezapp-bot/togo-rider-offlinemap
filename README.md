@@ -91,6 +91,7 @@ Builds are not byte identical to each other (zip order and dex ordering vary); w
 ## Docs (read these first)
 
 - [`docs/RIDER-18264-README.md`](docs/RIDER-18264-README.md) - the app README in the same shape as the official Rider README: what the app does, the technical map, the ten work areas (look, behaviour, how, why, difference from the old app), decisions, traps, build/sign/test, and the mandatory check.
+- [`docs/BEHAVIOUR-PARITY.md`](docs/BEHAVIOUR-PARITY.md) - Tarek's rule (behave exactly like 478, and 478's code is the reference, not the README), the break behaviour read from 478's live code, and the ten work areas with what is still open.
 - [`docs/SCREENS-18264-vs-vc253.md`](docs/SCREENS-18264-vs-vc253.md) - the ten work areas of the official reference (`README-rider-vc253.md`) against this app: present, same behaviour, what differs, what is missing.
 - [`docs/reference/INDEX.md`](docs/reference/INDEX.md) - which reference files exist, what each adds, and what was left out and why. The official look/behaviour reference is [`docs/reference/README-rider-vc253.md`](docs/reference/README-rider-vc253.md).
 

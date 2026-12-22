@@ -111,6 +111,22 @@
 
     if-nez v1, :cond_1
 
+    sget-object v2, Ldev/togo/rider/offlinemap/BreakFlag;->INSTANCE:Ldev/togo/rider/offlinemap/BreakFlag;
+
+    iget-object v3, p0, Ldev/togo/rider/offlinemap/MainActivity$readPollTick$1;->this$0:Ldev/togo/rider/offlinemap/MainActivity;
+
+    check-cast v3, Landroid/content/Context;
+
+    invoke-virtual {v2, v3}, Ldev/togo/rider/offlinemap/BreakFlag;->isOn(Landroid/content/Context;)Z
+
+    move-result v2
+
+    if-eqz v2, :break_ok
+
+    goto :cond_1
+
+    :break_ok
+
     if-eqz v0, :cond_1
 
     iget-object v0, p0, Ldev/togo/rider/offlinemap/MainActivity$readPollTick$1;->this$0:Ldev/togo/rider/offlinemap/MainActivity;

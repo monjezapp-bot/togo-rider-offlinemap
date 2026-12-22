@@ -1,0 +1,71 @@
+# Break parity build (build 002) - 2026-12-22 11:30:01Z
+
+```
+== sha256 ==
+6226a6cf9df04997ade8a98f40cc48d44eb9c4f02f50013da180e43ac5dbc9a6  dist/rider-18264-signed.apk
+
+== package / version ==
+package: name='dev.togo.rider.offlinemap' versionCode='18264' versionName='1.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+minSdkVersion:'24'
+
+== manifest (ignoring source line numbers) ==
+identical
+
+== resources (IDs, names, values; file paths and PUBLIC flags ignored) ==
+reference entries: 2870  built entries: 2870
+identical
+
+== assets and native libraries (byte hashes) ==
+192 files checked, 0 problems
+
+== app code (smali of the built APK vs the reference decode) ==
+run tools/dex-diff.sh for the full comparison
+```
+
+## Code: built APK vs app/ (should differ only in the 19 known library files)
+
+```
+== smali ==
+differing files: 20
+Files /tmp/rw/repo/app/smali/androidx/constraintlayout/core/ArrayRow.smali and /tmp/tmp.TWNZUUioXH/dec/smali/androidx/constraintlayout/core/ArrayRow.smali differ
+Files /tmp/rw/repo/app/smali/androidx/constraintlayout/core/Pools.smali and /tmp/tmp.TWNZUUioXH/dec/smali/androidx/constraintlayout/core/Pools.smali differ
+Files /tmp/rw/repo/app/smali/androidx/constraintlayout/core/motion/utils/Schlick.smali and /tmp/tmp.TWNZUUioXH/dec/smali/androidx/constraintlayout/core/motion/utils/Schlick.smali differ
+Files /tmp/rw/repo/app/smali/androidx/constraintlayout/core/motion/utils/StepCurve.smali and /tmp/tmp.TWNZUUioXH/dec/smali/androidx/constraintlayout/core/motion/utils/StepCurve.smali differ
+Files /tmp/rw/repo/app/smali/androidx/constraintlayout/core/parser/CLParser.smali and /tmp/tmp.TWNZUUioXH/dec/smali/androidx/constraintlayout/core/parser/CLParser.smali differ
+Files /tmp/rw/repo/app/smali/androidx/constraintlayout/core/widgets/Chain.smali and /tmp/tmp.TWNZUUioXH/dec/smali/androidx/constraintlayout/core/widgets/Chain.smali differ
+Files /tmp/rw/repo/app/smali/androidx/constraintlayout/core/widgets/analyzer/Grouping.smali and /tmp/tmp.TWNZUUioXH/dec/smali/androidx/constraintlayout/core/widgets/analyzer/Grouping.smali differ
+Files /tmp/rw/repo/app/smali/androidx/constraintlayout/core/widgets/analyzer/WidgetGroup.smali and /tmp/tmp.TWNZUUioXH/dec/smali/androidx/constraintlayout/core/widgets/analyzer/WidgetGroup.smali differ
+Files /tmp/rw/repo/app/smali/androidx/core/graphics/TypefaceCompatApi21Impl.smali and /tmp/tmp.TWNZUUioXH/dec/smali/androidx/core/graphics/TypefaceCompatApi21Impl.smali differ
+Files /tmp/rw/repo/app/smali/androidx/core/view/KeyEventDispatcher.smali and /tmp/tmp.TWNZUUioXH/dec/smali/androidx/core/view/KeyEventDispatcher.smali differ
+Files /tmp/rw/repo/app/smali/androidx/core/view/ViewCompat.smali and /tmp/tmp.TWNZUUioXH/dec/smali/androidx/core/view/ViewCompat.smali differ
+Files /tmp/rw/repo/app/smali/androidx/core/view/WindowInsetsCompat$BuilderImpl20.smali and /tmp/tmp.TWNZUUioXH/dec/smali/androidx/core/view/WindowInsetsCompat$BuilderImpl20.smali differ
+Files /tmp/rw/repo/app/smali/androidx/core/view/WindowInsetsCompat$Impl20.smali and /tmp/tmp.TWNZUUioXH/dec/smali/androidx/core/view/WindowInsetsCompat$Impl20.smali differ
+Files /tmp/rw/repo/app/smali/androidx/viewpager/widget/ViewPager.smali and /tmp/tmp.TWNZUUioXH/dec/smali/androidx/viewpager/widget/ViewPager.smali differ
+Files /tmp/rw/repo/app/smali/btools/codec/MicroCache.smali and /tmp/tmp.TWNZUUioXH/dec/smali/btools/codec/MicroCache.smali differ
+Files /tmp/rw/repo/app/smali/btools/mapcreator/CreateElevationRasterImage.smali and /tmp/tmp.TWNZUUioXH/dec/smali/btools/mapcreator/CreateElevationRasterImage.smali differ
+Files /tmp/rw/repo/app/smali/btools/mapcreator/PosUnifier.smali and /tmp/tmp.TWNZUUioXH/dec/smali/btools/mapcreator/PosUnifier.smali differ
+Files /tmp/rw/repo/app/smali/btools/router/RoutingParamCollector.smali and /tmp/tmp.TWNZUUioXH/dec/smali/btools/router/RoutingParamCollector.smali differ
+Files /tmp/rw/repo/app/smali/com/google/protobuf/ExtensionRegistryLite.smali and /tmp/tmp.TWNZUUioXH/dec/smali/com/google/protobuf/ExtensionRegistryLite.smali differ
+Files /tmp/rw/repo/app/smali/dev/togo/rider/offlinemap/MainActivity$readPollTick$1.smali and /tmp/tmp.TWNZUUioXH/dec/smali/dev/togo/rider/offlinemap/MainActivity$readPollTick$1.smali differ
+== smali_classes2 ==
+identical
+```
+
+## The two patched files, as they appear in the built APK
+
+```
+-- readPollTick 1: break guard --
+    check-cast v3, Landroid/content/Context;
+
+    invoke-virtual {v2, v3}, Ldev/togo/rider/offlinemap/BreakFlag;->isOn(Landroid/content/Context;)Z
+
+    move-result v2
+
+-- startMap 20: refresh on break end --
+    :cond_1
+    iget-object v0, p0, Ldev/togo/rider/offlinemap/MainActivity$startMap$20;->this$0:Ldev/togo/rider/offlinemap/MainActivity;
+
+    invoke-static {v0}, Ldev/togo/rider/offlinemap/MainActivity;->access$loadOrders(Ldev/togo/rider/offlinemap/MainActivity;)V
+
+    invoke-static {v0}, Ldev/togo/rider/offlinemap/MainActivity;->access$renderMapSheet(Ldev/togo/rider/offlinemap/MainActivity;)V
+```

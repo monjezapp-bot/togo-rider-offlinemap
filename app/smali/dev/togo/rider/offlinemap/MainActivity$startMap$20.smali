@@ -174,6 +174,8 @@
     :cond_1
     iget-object v0, p0, Ldev/togo/rider/offlinemap/MainActivity$startMap$20;->this$0:Ldev/togo/rider/offlinemap/MainActivity;
 
+    invoke-static {v0}, Ldev/togo/rider/offlinemap/MainActivity;->access$loadOrders(Ldev/togo/rider/offlinemap/MainActivity;)V
+
     invoke-static {v0}, Ldev/togo/rider/offlinemap/MainActivity;->access$renderMapSheet(Ldev/togo/rider/offlinemap/MainActivity;)V
 
     return-void

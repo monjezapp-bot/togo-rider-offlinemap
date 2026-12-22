@@ -28,3 +28,17 @@ Format: what was built, why, with what, what came out, how it was checked.
 **Gate.** `node scripts/check-readme.mjs` passed before this build (code hash `167977c7c59d2205220d5316b578d349456368df502ce1147bf4c9283ce6d750`), and `docs/RIDER-18264-README.md` carries that hash in its change log.
 
 **Not done.** Not installed on any phone, not published to the update channel, nothing touched in production Rider.
+
+## Build 002 - 2026-12-22 - break behaviour matched to 478
+
+**Why.** Tarek's decision: behave exactly like the old app, and the reference is the 478 code itself, not the README. 478's live code suspends read polling on break (`stopReadPolling`) and refreshes on break end; it does not cut the network (`blocked=()=>false` in `break-network.js`).
+
+**What.** Two smali edits, no UI change: `MainActivity$readPollTick$1` skips `loadOrders` while `BreakFlag.isOn`, and `MainActivity$startMap$20` calls `loadOrders` right after a successful break end.
+
+**With.** Same toolchain as build 001.
+
+**Gate.** `node scripts/check-readme.mjs` passed with code hash `e881737d92bfa18683374156d245b3f6bd104e4e9b24349a6cc4040cf628e520`, recorded in `docs/RIDER-18264-README.md`.
+
+**Checked.** Build + sign + `tools/verify.sh` + `tools/dex-diff.sh` (see `evidence/04-break-parity.txt`).
+
+**Not done.** Not installed, not published. The 30-minute break reminder that 478 shows is still missing (recorded as open in the README).
