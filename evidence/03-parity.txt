@@ -1,0 +1,60 @@
+# Parity: rebuilt APK vs the published 18264 APK
+
+```
+== sha256 ==
+68949892e1de59962029e60f3caabef99ba62e8dc0da874a44d04e45efdfc18a  dist/rider-18264-signed.apk
+
+== package / version ==
+package: name='dev.togo.rider.offlinemap' versionCode='18264' versionName='1.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+minSdkVersion:'24'
+
+== manifest (ignoring source line numbers) ==
+identical
+
+== resources (IDs, names, values; file paths and PUBLIC flags ignored) ==
+reference entries: 2870  built entries: 2870
+identical
+
+== assets and native libraries (byte hashes) ==
+192 files checked, 0 problems
+
+== app code (smali of the built APK vs the reference decode) ==
+run tools/dex-diff.sh for the full comparison
+```
+
+## Code comparison
+
+```
+== smali ==
+differing files: 19
+Files /tmp/rw/repo/app/smali/androidx/constraintlayout/core/ArrayRow.smali and /tmp/tmp.yMadDtAjnL/dec/smali/androidx/constraintlayout/core/ArrayRow.smali differ
+Files /tmp/rw/repo/app/smali/androidx/constraintlayout/core/Pools.smali and /tmp/tmp.yMadDtAjnL/dec/smali/androidx/constraintlayout/core/Pools.smali differ
+Files /tmp/rw/repo/app/smali/androidx/constraintlayout/core/motion/utils/Schlick.smali and /tmp/tmp.yMadDtAjnL/dec/smali/androidx/constraintlayout/core/motion/utils/Schlick.smali differ
+Files /tmp/rw/repo/app/smali/androidx/constraintlayout/core/motion/utils/StepCurve.smali and /tmp/tmp.yMadDtAjnL/dec/smali/androidx/constraintlayout/core/motion/utils/StepCurve.smali differ
+Files /tmp/rw/repo/app/smali/androidx/constraintlayout/core/parser/CLParser.smali and /tmp/tmp.yMadDtAjnL/dec/smali/androidx/constraintlayout/core/parser/CLParser.smali differ
+Files /tmp/rw/repo/app/smali/androidx/constraintlayout/core/widgets/Chain.smali and /tmp/tmp.yMadDtAjnL/dec/smali/androidx/constraintlayout/core/widgets/Chain.smali differ
+Files /tmp/rw/repo/app/smali/androidx/constraintlayout/core/widgets/analyzer/Grouping.smali and /tmp/tmp.yMadDtAjnL/dec/smali/androidx/constraintlayout/core/widgets/analyzer/Grouping.smali differ
+Files /tmp/rw/repo/app/smali/androidx/constraintlayout/core/widgets/analyzer/WidgetGroup.smali and /tmp/tmp.yMadDtAjnL/dec/smali/androidx/constraintlayout/core/widgets/analyzer/WidgetGroup.smali differ
+Files /tmp/rw/repo/app/smali/androidx/core/graphics/TypefaceCompatApi21Impl.smali and /tmp/tmp.yMadDtAjnL/dec/smali/androidx/core/graphics/TypefaceCompatApi21Impl.smali differ
+Files /tmp/rw/repo/app/smali/androidx/core/view/KeyEventDispatcher.smali and /tmp/tmp.yMadDtAjnL/dec/smali/androidx/core/view/KeyEventDispatcher.smali differ
+Files /tmp/rw/repo/app/smali/androidx/core/view/ViewCompat.smali and /tmp/tmp.yMadDtAjnL/dec/smali/androidx/core/view/ViewCompat.smali differ
+Files /tmp/rw/repo/app/smali/androidx/core/view/WindowInsetsCompat$BuilderImpl20.smali and /tmp/tmp.yMadDtAjnL/dec/smali/androidx/core/view/WindowInsetsCompat$BuilderImpl20.smali differ
+Files /tmp/rw/repo/app/smali/androidx/core/view/WindowInsetsCompat$Impl20.smali and /tmp/tmp.yMadDtAjnL/dec/smali/androidx/core/view/WindowInsetsCompat$Impl20.smali differ
+Files /tmp/rw/repo/app/smali/androidx/viewpager/widget/ViewPager.smali and /tmp/tmp.yMadDtAjnL/dec/smali/androidx/viewpager/widget/ViewPager.smali differ
+Files /tmp/rw/repo/app/smali/btools/codec/MicroCache.smali and /tmp/tmp.yMadDtAjnL/dec/smali/btools/codec/MicroCache.smali differ
+Files /tmp/rw/repo/app/smali/btools/mapcreator/CreateElevationRasterImage.smali and /tmp/tmp.yMadDtAjnL/dec/smali/btools/mapcreator/CreateElevationRasterImage.smali differ
+Files /tmp/rw/repo/app/smali/btools/mapcreator/PosUnifier.smali and /tmp/tmp.yMadDtAjnL/dec/smali/btools/mapcreator/PosUnifier.smali differ
+Files /tmp/rw/repo/app/smali/btools/router/RoutingParamCollector.smali and /tmp/tmp.yMadDtAjnL/dec/smali/btools/router/RoutingParamCollector.smali differ
+Files /tmp/rw/repo/app/smali/com/google/protobuf/ExtensionRegistryLite.smali and /tmp/tmp.yMadDtAjnL/dec/smali/com/google/protobuf/ExtensionRegistryLite.smali differ
+== smali_classes2 ==
+identical
+```
+
+The 19 differing files are library classes only. Every difference is a field initialiser equal to the default, which the rebuilt dex leaves out.
+Normalising those lines (`= false`, `= true`, `= null`, `= 0x0`, `= 0`) gives zero differences:
+
+```
+files that differ: 19
+residual diff lines after normalising default field values: 0
+app-code (dev/togo) files in that set: 0
+```

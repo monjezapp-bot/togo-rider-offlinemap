@@ -1,0 +1,62 @@
+# Build and sign transcript
+
+```
+# clean build from this repo, 2026-12-22 11:13:32Z
+
+$ tools/get-tools.sh
+downloading https://repo1.maven.org/maven2/org/apktool/apktool-cli/2.12.1/apktool-cli-2.12.1.jar
+ok: /tmp/rw/repo/.tools/apktool.jar
+downloading https://github.com/patrickfav/uber-apk-signer/releases/download/v1.3.0/uber-apk-signer-1.3.0.jar
+ok: /tmp/rw/repo/.tools/uber-apk-signer.jar
+
+$ tools/build.sh
+I: Using Apktool 2.12.1 on rider-18264.apk
+I: Checking whether sources have changed...
+I: Smaling smali folder into classes.dex...
+I: Checking whether sources have changed...
+I: Smaling smali_classes2 folder into classes2.dex...
+I: Checking whether resources have changed...
+I: Building resources with aapt2...
+I: Building apk file...
+I: Importing assets...
+I: Importing lib...
+I: Importing unknown files...
+I: Built apk into: /tmp/rw/repo/dist/rider-18264-unsigned.apk
+
+unsigned: /tmp/rw/repo/dist/rider-18264-unsigned.apk
+versionCode: 18264  versionName: 1.0
+1b29485b0aedc6637985554bf32dbfc0cd7782e206791ad8a8956dd23b80ac49  /tmp/rw/repo/dist/rider-18264-unsigned.apk
+```
+
+```
+source:
+	/tmp/rw/repo/dist
+zipalign location: BUILT_IN 
+	/tmp/uapksigner-14229163373451593031/linux-zipalign-33_0_216547570351386917211.tmp
+keystore:
+	[0] a8cfa42f /tmp/rw/ks.p12 (RELEASE_CUSTOM)
+
+01. rider-18264-signed.apk
+
+	SIGN
+	file: /tmp/rw/repo/dist/rider-18264-signed.apk (75.42 MiB)
+	checksum: 1b29485b0aedc6637985554bf32dbfc0cd7782e206791ad8a8956dd23b80ac49 (sha256)
+	- zipalign success
+	- sign success
+
+	VERIFY
+	file: /tmp/rw/repo/dist/rider-18264-signed.apk (75.48 MiB)
+	checksum: 68949892e1de59962029e60f3caabef99ba62e8dc0da874a44d04e45efdfc18a (sha256)
+	- zipalign verified
+	- signature verified [v2, v3]
+		Subject: CN=ToGo Rider new upload key 2026-10-24 (NOT original), OU=ToGo, O=ToGo, L=Cairo, ST=Cairo, C=EG
+		SHA256: 845d656b9ee27337107fbdb41a1a8503c889a485d845952c845d76bcd36648b8 / SHA384withRSA
+		Expires: Mon Oct 16 21:22:07 EEST 2056
+	- verify with provided hash successful (845d656b)
+
+[Tue Dec 22 13:13:52 EET 2026][v1.3.0]
+Successfully processed 1 APKs and 0 errors in 1.51 seconds.
+
+signed: /tmp/rw/repo/dist/rider-18264-signed.apk
+68949892e1de59962029e60f3caabef99ba62e8dc0da874a44d04e45efdfc18a  /tmp/rw/repo/dist/rider-18264-signed.apk
+```

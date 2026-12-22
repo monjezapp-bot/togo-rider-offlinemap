@@ -1,0 +1,53 @@
+version: 2.12.1
+apkFileName: rider-18264.apk
+usesFramework:
+  ids:
+  - 1
+sdkInfo:
+  minSdkVersion: 24
+  targetSdkVersion: 34
+packageInfo:
+  forcedPackageId: 127
+versionInfo:
+  versionCode: 18264
+  versionName: 1.0
+doNotCompress:
+- arsc
+- mp3
+- ogg
+- png
+- so
+- wav
+- META-INF/androidx.activity_activity.version
+- META-INF/androidx.annotation_annotation-experimental.version
+- META-INF/androidx.core_core-ktx.version
+- META-INF/androidx.core_core.version
+- META-INF/androidx.customview_customview.version
+- META-INF/androidx.fragment_fragment.version
+- META-INF/androidx.interpolator_interpolator.version
+- META-INF/androidx.loader_loader.version
+- META-INF/androidx.profileinstaller_profileinstaller.version
+- META-INF/androidx.savedstate_savedstate.version
+- META-INF/androidx.startup_startup-runtime.version
+- META-INF/androidx.tracing_tracing.version
+- META-INF/androidx.versionedparcelable_versionedparcelable.version
+- META-INF/androidx.viewpager_viewpager.version
+- META-INF/kotlinx_coroutines_android.version
+- META-INF/kotlinx_coroutines_core.version
+- assets/brouter/segments4/E20_N20.rd5
+- assets/brouter/segments4/E20_N25.rd5
+- assets/brouter/segments4/E20_N30.rd5
+- assets/brouter/segments4/E25_N20.rd5
+- assets/brouter/segments4/E25_N25.rd5
+- assets/brouter/segments4/E25_N30.rd5
+- assets/brouter/segments4/E30_N15.rd5
+- assets/brouter/segments4/E30_N20.rd5
+- assets/brouter/segments4/E30_N25.rd5
+- assets/brouter/segments4/E30_N30.rd5
+- assets/brouter/segments4/E35_N15.rd5
+- assets/brouter/segments4/E35_N20.rd5
+- assets/brouter/segments4/E35_N25.rd5
+- assets/brouter/segments4/E35_N35.rd5
+- assets/dexopt/baseline.prof
+- assets/dexopt/baseline.profm
+- okhttp3/internal/publicsuffix/publicsuffixes.gz
