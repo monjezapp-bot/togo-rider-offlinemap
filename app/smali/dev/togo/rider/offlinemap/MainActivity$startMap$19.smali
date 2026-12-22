@@ -75,7 +75,7 @@
 .end method
 
 .method public final invoke()V
-    .locals 3
+    .locals 6
 
     .line 655
     sget-object v0, Ldev/togo/rider/offlinemap/BreakFlag;->INSTANCE:Ldev/togo/rider/offlinemap/BreakFlag;
@@ -87,6 +87,32 @@
     const/4 v2, 0x1
 
     invoke-virtual {v0, v1, v2}, Ldev/togo/rider/offlinemap/BreakFlag;->set(Landroid/content/Context;Z)V
+
+    :try_start_b
+    sget-object v0, Ldev/togo/rider/offlinemap/ShiftAlarm;->INSTANCE:Ldev/togo/rider/offlinemap/ShiftAlarm;
+
+    iget-object v1, p0, Ldev/togo/rider/offlinemap/MainActivity$startMap$19;->this$0:Ldev/togo/rider/offlinemap/MainActivity;
+
+    check-cast v1, Landroid/content/Context;
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v2
+
+    const-wide/32 v4, 0x1b7740
+
+    add-long/2addr v2, v4
+
+    invoke-virtual {v0, v1, v2, v3}, Ldev/togo/rider/offlinemap/ShiftAlarm;->breakSchedule(Landroid/content/Context;J)Z
+    :try_end_b
+    .catch Ljava/lang/Exception; {:try_start_b .. :try_end_b} :catch_b
+
+    goto :break_sched_done
+
+    :catch_b
+    move-exception v0
+
+    :break_sched_done
 
     .line 656
     iget-object v0, p0, Ldev/togo/rider/offlinemap/MainActivity$startMap$19;->this$0:Ldev/togo/rider/offlinemap/MainActivity;

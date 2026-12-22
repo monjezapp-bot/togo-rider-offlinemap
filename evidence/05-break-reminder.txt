@@ -1,0 +1,39 @@
+# Build 003 - break 30-minute reminder - 2026-12-22 11:32:07Z
+
+```
+== sha256 ==
+b372f120648fa4add0a9eb50a0345b9261f7b2a4fea42a55391407d8fa77d2d7  dist/rider-18264-signed.apk
+
+== package / version ==
+package: name='dev.togo.rider.offlinemap' versionCode='18264' versionName='1.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+minSdkVersion:'24'
+
+== manifest (ignoring source line numbers) ==
+identical
+
+== resources (IDs, names, values; file paths and PUBLIC flags ignored) ==
+reference entries: 2870  built entries: 2870
+identical
+
+== assets and native libraries (byte hashes) ==
+192 files checked, 0 problems
+
+== app code (smali of the built APK vs the reference decode) ==
+run tools/dex-diff.sh for the full comparison
+```
+
+## New code present in the built APK
+
+```
+-- ShiftAlarm: new methods
+.method public final breakCancel(Landroid/content/Context;)V
+.method public final breakSchedule(Landroid/content/Context;J)Z
+-- receiver: break body branch
+    const-string v2, "binding"
+
+    invoke-virtual {p2, v2}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
+
+-- break start schedules, break end cancels
+1
+1
+```

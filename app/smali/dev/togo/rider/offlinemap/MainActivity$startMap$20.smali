@@ -77,6 +77,24 @@
 .method public final invoke()V
     .locals 6
 
+    :try_start_c
+    sget-object v4, Ldev/togo/rider/offlinemap/ShiftAlarm;->INSTANCE:Ldev/togo/rider/offlinemap/ShiftAlarm;
+
+    iget-object v5, p0, Ldev/togo/rider/offlinemap/MainActivity$startMap$20;->this$0:Ldev/togo/rider/offlinemap/MainActivity;
+
+    check-cast v5, Landroid/content/Context;
+
+    invoke-virtual {v4, v5}, Ldev/togo/rider/offlinemap/ShiftAlarm;->breakCancel(Landroid/content/Context;)V
+    :try_end_c
+    .catch Ljava/lang/Exception; {:try_start_c .. :try_end_c} :catch_c
+
+    goto :break_cancel_done
+
+    :catch_c
+    move-exception v4
+
+    :break_cancel_done
+
     .line 660
     sget-object v0, Ldev/togo/rider/offlinemap/BreakFlag;->INSTANCE:Ldev/togo/rider/offlinemap/BreakFlag;
 

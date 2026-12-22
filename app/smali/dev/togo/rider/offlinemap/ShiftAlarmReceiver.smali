@@ -136,7 +136,29 @@
     .line 222
     sget-object v1, Ldev/togo/rider/offlinemap/Notifications;->INSTANCE:Ldev/togo/rider/offlinemap/Notifications;
 
+    const-string v2, "binding"
+
+    invoke-virtual {p2, v2}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    const-string v4, "break"
+
+    invoke-static {v2, v4}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :not_break
+
+    const-string v3, "\u0627\u0631\u062c\u0639 \u0625\u0644\u0649 \u0627\u0644\u0645\u0646\u0627\u0648\u0628\u0629: \u0627\u0641\u062a\u062d \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0648\u0627\u0636\u063a\u0637 \u00ab\u0625\u0646\u0647\u0627\u0621 \u0627\u0644\u0627\u0633\u062a\u0631\u0627\u062d\u0629\u00bb \u062b\u0645 \u062a\u0627\u0628\u0639 \u0639\u0645\u0644\u0643."
+
+    goto :body_ready
+
+    :not_break
+
     const-string v3, "\u0627\u0641\u062a\u062d \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0648\u0631\u0627\u062c\u0639 \u0645\u0648\u0639\u062f \u0627\u0644\u0645\u0646\u0627\u0648\u0628\u0629. \u0625\u064a\u0642\u0627\u0641 \u0627\u0644\u0635\u0648\u062a \u0644\u0627 \u064a\u0633\u062c\u0651\u0644 \u0628\u062f\u0621 \u0627\u0644\u0645\u0646\u0627\u0648\u0628\u0629."
+
+    :body_ready
 
     invoke-virtual {v1, p1, v0, p2, v3}, Ldev/togo/rider/offlinemap/Notifications;->shift(Landroid/content/Context;ILjava/lang/String;Ljava/lang/String;)Ldev/togo/rider/offlinemap/Notifications$PostResult;
 

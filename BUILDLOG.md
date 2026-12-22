@@ -42,3 +42,15 @@ Format: what was built, why, with what, what came out, how it was checked.
 **Checked.** Build + sign + `tools/verify.sh` + `tools/dex-diff.sh` (see `evidence/04-break-parity.txt`).
 
 **Not done.** Not installed, not published. The 30-minute break reminder that 478 shows is still missing (recorded as open in the README).
+
+## Build 003 - 2026-12-22 - break 30-minute reminder
+
+**Why.** 478 schedules a native reminder 30 minutes after a break starts, with the alarm sound, and cancels it when the break ends. Tarek: behave exactly like the old app.
+
+**What.** New `ShiftAlarm.breakSchedule` / `ShiftAlarm.breakCancel`; `ShiftAlarmReceiver` picks the break body when the intent extra `binding` is `break`; break start schedules +30 min, break end cancels. All new calls are wrapped in try/catch so the break flow cannot fail because of the reminder.
+
+**Gate.** `node scripts/check-readme.mjs` passed with code hash `c7e4adbc16bc81adfa67c9bcac3d986f4204493a1a55e369e516c293165b5024`.
+
+**Checked.** Build + sign + `tools/verify.sh` + round-trip of the patched classes (see `evidence/05-break-reminder.txt`).
+
+**Not done.** Not installed, not published. Needs a phone test: the reminder must ring with the app closed, and must be cancelled on break end.

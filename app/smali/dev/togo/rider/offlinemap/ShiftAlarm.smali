@@ -1428,3 +1428,85 @@
 
     return-void
 .end method
+
+.method public final breakSchedule(Landroid/content/Context;J)Z
+    .locals 7
+
+    const-string v0, "context"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    move-object v0, p0
+
+    move-object v1, p1
+
+    const/16 v2, 0x1092
+
+    const-string v3, "\u0645\u0631\u0651\u062a \u0663\u0660 \u062f\u0642\u064a\u0642\u0629 \u0648\u0627\u0644\u0627\u0633\u062a\u0631\u0627\u062d\u0629 \u0645\u0633\u062a\u0645\u0631\u0629"
+
+    move-wide v4, p2
+
+    const-string v6, "break"
+
+    invoke-direct/range {v0 .. v6}, Ldev/togo/rider/offlinemap/ShiftAlarm;->scheduleOne(Landroid/content/Context;ILjava/lang/String;JLjava/lang/String;)Z
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public final breakCancel(Landroid/content/Context;)V
+    .locals 5
+
+    const-string v0, "context"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    const-class v0, Landroid/app/AlarmManager;
+
+    invoke-virtual {p1, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Landroid/app/AlarmManager;
+
+    if-nez v0, :cond_0
+
+    return-void
+
+    :cond_0
+    new-instance v1, Landroid/content/Intent;
+
+    const-class v2, Ldev/togo/rider/offlinemap/ShiftAlarmReceiver;
+
+    invoke-direct {v1, p1, v2}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    const-string v2, "dev.togo.rider.offlinemap.SHIFT_ALARM"
+
+    invoke-virtual {v1, v2}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
+
+    const-string v2, "binding"
+
+    const-string v3, "break"
+
+    invoke-virtual {v1, v2, v3}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+
+    const/16 v2, 0x1092
+
+    const/high16 v3, 0xc000000
+
+    invoke-static {p1, v2, v1, v3}, Landroid/app/PendingIntent;->getBroadcast(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent;
+
+    move-result-object v1
+
+    if-nez v1, :cond_1
+
+    return-void
+
+    :cond_1
+    invoke-virtual {v0, v1}, Landroid/app/AlarmManager;->cancel(Landroid/app/PendingIntent;)V
+
+    invoke-virtual {v1}, Landroid/app/PendingIntent;->cancel()V
+
+    return-void
+.end method
