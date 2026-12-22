@@ -35639,3 +35639,20 @@
 
     throw v1
 .end method
+
+.method public static final locateWorking(Ldev/togo/rider/offlinemap/MainActivity;)Z
+    .locals 1
+
+    iget-object v0, p0, Ldev/togo/rider/offlinemap/MainActivity;->openShiftId:Ljava/lang/String;
+
+    if-eqz v0, :no
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :no
+    const/4 v0, 0x0
+
+    return v0
+.end method

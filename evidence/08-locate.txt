@@ -1,0 +1,34 @@
+Build 006 — locate (طلب الموقع) — دليل التحقق
+التاريخ: 2026-12-22
+
+== البناء ==
+unsigned sha256: acbfc6a1d1edf432ca4271879fd645c823f8fe84c32a25001ab6d74b52ea6209
+signed   sha256: e6e0fdbf03acc5000f9f37a8c5c9fc2939d07855fbdfc622b75d73633940da16
+التوقيع: نفس مفتاح Rider، بصمة الشهادة 845d656b...48b8، التحقق نجح
+
+== المانيفست والحزمة ==
+package=dev.togo.rider.offlinemap versionCode=18264 versionName=1.0 — المانيفست مطابق للمرجع
+
+== الموارد ==
+المرجع 2870 / البناء 2872 — الفرق الوحيد raw/togo_alarm (من بناء 005)
+
+== الأصول والمكتبات ==
+192 ملف، 0 فروق
+
+== الكود (smali مبني) ==
+كلاسات جديدة: LocateRunner, LocateRunner$1, LocateRunner$Req, LocateRunner$Cb, LocateRunner$Toast
+ملفات معدّلة: MainActivity (locateWorking), MainActivity$readPollTick$1 (نداء check)
+
+== نصوص موجودة في classes.dex (تأكيد أن الكود اتحقن) ==
+  LocateRunner                   1
+  /rider/locate-pending          1
+  /rider/locate-respond          1
+  rider-locate                   1
+  request_key                    1
+  client_at                      1
+  الإدارة طلبت موقعك الآن 1
+
+== غير متحقق (محتاج تليفون) ==
+- قراءة الموقع فعليًا في <=8 ثواني عبر requestOneShot
+- وصول الرد للسيرفر: إدارة تطلب والمندوب يرد
+- سلوك الرفض declined

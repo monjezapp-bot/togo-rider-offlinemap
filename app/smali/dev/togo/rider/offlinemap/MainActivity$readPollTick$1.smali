@@ -109,7 +109,7 @@
 
     move-result v1
 
-    if-nez v1, :cond_1
+    if-nez v1, :locate
 
     sget-object v2, Ldev/togo/rider/offlinemap/BreakFlag;->INSTANCE:Ldev/togo/rider/offlinemap/BreakFlag;
 
@@ -123,17 +123,26 @@
 
     if-eqz v2, :break_ok
 
-    goto :cond_1
+    goto :locate
 
     :break_ok
 
-    if-eqz v0, :cond_1
+    if-eqz v0, :locate
 
     iget-object v0, p0, Ldev/togo/rider/offlinemap/MainActivity$readPollTick$1;->this$0:Ldev/togo/rider/offlinemap/MainActivity;
 
     invoke-static {v0}, Ldev/togo/rider/offlinemap/MainActivity;->access$loadOrders(Ldev/togo/rider/offlinemap/MainActivity;)V
 
     .line 3143
+    :locate
+    iget-object v0, p0, Ldev/togo/rider/offlinemap/MainActivity$readPollTick$1;->this$0:Ldev/togo/rider/offlinemap/MainActivity;
+
+    invoke-static {v0}, Ldev/togo/rider/offlinemap/MainActivity;->access$getResumed$p(Ldev/togo/rider/offlinemap/MainActivity;)Z
+
+    move-result v1
+
+    invoke-static {v0, v1}, Ldev/togo/rider/offlinemap/LocateRunner;->check(Ldev/togo/rider/offlinemap/MainActivity;Z)V
+
     :cond_1
     iget-object v0, p0, Ldev/togo/rider/offlinemap/MainActivity$readPollTick$1;->this$0:Ldev/togo/rider/offlinemap/MainActivity;
 

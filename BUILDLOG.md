@@ -78,3 +78,8 @@ Format: what was built, why, with what, what came out, how it was checked.
 **Checked.** Build + sign + `tools/verify.sh` (resources 2871 vs 2870, the one new raw file is the only difference) + `evidence/07-break-sound.txt`.
 
 **Not done.** Not installed, not published. Needs a phone test for the sound itself.
+
+## Build 006 — 2026-12-22 — locate (طلب الموقع) زي 478
+- كلاس `LocateRunner` + 4 كلاسات مساعدة، وربط في `readPollTick`، و`MainActivity.locateWorking`.
+- المنطق منقول من 478 حرفيًا: `/rider/locate-pending` → fix حديث → `/rider/locate-respond`، مع منع أثناء الاستراحة ومنع في الخلفية.
+- sha256: bcd21eb2bf91f992250704cf88a7f4ffcf9e57b206649b84358d59cd67788218

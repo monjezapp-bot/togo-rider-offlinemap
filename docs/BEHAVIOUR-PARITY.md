@@ -65,3 +65,16 @@
 - 478: `assets/public/togo_alarm.wav` (365,298 بايت) هو صوت قناة `break1`.
 - 18264: نفس الملف اتحط في `res/raw/togo_alarm.wav` بالبايت، وقناة `break1` بتستخدمه كصوت (`ShiftAlarm.ensureBreakChannel`).
 - الفرق الوحيد في جدول الموارد: مورد `raw/togo_alarm` الجديد (2871 مقابل 2870).
+
+## ٧) طلب الموقع (locate) — اتنفذ في بناء 006
+| السلوك في 478 | 18264 قبل | 18264 بعد |
+| --- | --- | --- |
+| يقرأ `/rider/locate-pending` كل دورة قراءة | الاسم موجود في allowlist ومحدش بيناديه | `LocateRunner.check` من `readPollTick` |
+| يتخطى المنتهي والمكرر | — | نفس الشرط: `expires_at > server_now`، و`done` |
+| Toast «الإدارة طلبت موقعك الآن» | — | نفسه |
+| قراءة موقع حديثة (8 ثواني، محاولة تانية لو أقدم من 15 ثانية) | — | `requestOneShot` + مهلة 9 ثواني |
+| POST `/rider/locate-respond` بمفتاح idempotency `request_id+outcome` | — | نفسه |
+| منع أثناء الاستراحة وفي الخلفية | — | `BreakFlag.isOn` + `access$getResumed$p` |
+| PT410 / expired → خلص | — | نفسه |
+
+غير متحقق: كله محتاج تجربة على تليفون (قراءة الموقع، وصول الرد، الرفض).
