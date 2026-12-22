@@ -232,3 +232,23 @@ tools/dex-diff.sh dist/rider-18264-signed.apk # مقارنة الكود
 - ليه: كود 478 الشغال (`index.html` سطر 2432-2433) بيعمل كده بالحرف، وقرار طارق «نفذ» + «خليك زي القديم بالمللي».
 - ما اتعملش: مش متجرب على جهاز. **محتاج تجربة:** قراءة الموقع فعليًا في ≤8 ثواني، وصول الرد للسيرفر (إدارة تطلب والمندوب يرد)، وسلوك الرفض (declined).
 - sha256: bcd21eb2bf91f992250704cf88a7f4ffcf9e57b206649b84358d59cd67788218
+
+## أوامر جاهزة
+
+### رندر 478 (المرجع) في المتصفح — لازم WebGL
+```bash
+python3 -m http.server 8815 &   # من مجلد أصول 478 (فيه index.html وconfig.js)
+google-chrome --headless=new --no-sandbox --disable-dev-shm-usage --hide-scrollbars \
+  --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader \
+  --window-size=412,915 --virtual-time-budget=20000 \
+  --screenshot=/tmp/478.png http://127.0.0.1:8815/index.html
+```
+من غير فلاجز `--use-gl/--use-angle/--enable-unsafe-swiftshader` الخريطة مش بترسم والتطبيق بيقف عند هيكل فاضي.
+لبيانات مصطنعة: في `config.js` خلي `window.TOGO_CONFIG={demo:true,...}`.
+
+### بناء وتوقيع 18264
+```bash
+./tools/build.sh
+KEYSTORE=/path/ks.p12 KS_PASS_FILE=/path/pass.txt ./tools/sign.sh
+./tools/verify.sh dist/rider-18264-signed.apk
+```
