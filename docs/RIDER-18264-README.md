@@ -233,6 +233,12 @@ tools/dex-diff.sh dist/rider-18264-signed.apk # مقارنة الكود
 - ما اتعملش: مش متجرب على جهاز. **محتاج تجربة:** قراءة الموقع فعليًا في ≤8 ثواني، وصول الرد للسيرفر (إدارة تطلب والمندوب يرد)، وسلوك الرفض (declined).
 - sha256: bcd21eb2bf91f992250704cf88a7f4ffcf9e57b206649b84358d59cd67788218
 
+### 2026-12-22 — نسخة debug للاختبار على جهاز سحابي
+- اتغير: `AndroidManifest.xml` بقى فيه `android:debuggable="true"` على `<application>`، و`apktool.yml` versionName بقى `1.0-debug`. الباقي زي ما هو: package `dev.togo.rider.offlinemap`، versionCode 18264، ونفس كود 18264 (مفيش أي تغيير سلوكي).
+- ليه: الاختبار على جهاز أندرويد سحابي (Revyl) محتاج APK debuggable. الـABIs الأربعة (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`) موجودة أصلًا في الـAPK، فمفيش شغل على المكتبات.
+- ما اتعملش: النسخة دي للاختبار بس، مش للنشر على قناة التحديث.
+- sha256: d9912e8761ec8fb812f63261322ab0810831fe17b784ec13d5b863ff23c0062a
+
 ## أوامر جاهزة
 
 ### رندر 478 (المرجع) في المتصفح — لازم WebGL
@@ -252,3 +258,9 @@ google-chrome --headless=new --no-sandbox --disable-dev-shm-usage --hide-scrollb
 KEYSTORE=/path/ks.p12 KS_PASS_FILE=/path/pass.txt ./tools/sign.sh
 ./tools/verify.sh dist/rider-18264-signed.apk
 ```
+
+### 2026-12-22 — نسخة debug للاختبار على جهاز سحابي
+- اتغير: `AndroidManifest.xml` بقى فيه `android:debuggable="true"` على `<application>`، و`apktool.yml` versionName بقى `1.0-debug`. الباقي زي ما هو: package `dev.togo.rider.offlinemap`، versionCode 18264، نفس كود 18264 (مفيش أي تغيير سلوكي).
+- ليه: عشان الاختبار على جهاز أندرويد سحابي (Revyl) محتاج APK debuggable. الـABIs الأربعة (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`) موجودة أصلًا في الـAPK، فمفيش أي شغل على المكتبات.
+- ملاحظة: النسخة دي للاختبار بس — مش للنشر على قناة التحديث.
+- sha256: d9912e8761ec8fb812f63261322ab0810831fe17b784ec13d5b863ff23c0062a

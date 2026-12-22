@@ -10,7 +10,7 @@ packageInfo:
   forcedPackageId: 127
 versionInfo:
   versionCode: 18264
-  versionName: 1.0
+  versionName: 1.0-debug
 doNotCompress:
 - arsc
 - mp3

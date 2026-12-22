@@ -1,0 +1,16 @@
+Build 007 — نسخة debug (debuggable) — دليل التحقق
+التاريخ: 2026-12-22
+
+unsigned sha256: a6b2f8881cc45679118016eed78474e4dc57c2c6c7fd55627cd1d091ff8d8a41
+signed   sha256: 0df875d37ca838107602f0813b9a39b27f638f1277d5f7147e59acbd6af629c9
+
+versionCode=18264 versionName=1.0-debug
+package=dev.togo.rider.offlinemap
+android:debuggable="true" — متأكد من المانيفست المفكوك للبناء
+
+الموارد: المرجع 2870 / البناء 2872 — الفرق الوحيد raw/togo_alarm
+الأصول والمكتبات: 192 ملف، 0 فروق
+ABIs: arm64-v8a, armeabi-v7a, x86, x86_64 (libmaplibre.so لكل واحدة)
+التوقيع: نفس مفتاح Rider (845d656b...48b8)
+
+الملف: /downloads/rider-18264-debug.apk

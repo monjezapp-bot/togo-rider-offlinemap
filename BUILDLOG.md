@@ -83,3 +83,7 @@ Format: what was built, why, with what, what came out, how it was checked.
 - كلاس `LocateRunner` + 4 كلاسات مساعدة، وربط في `readPollTick`، و`MainActivity.locateWorking`.
 - المنطق منقول من 478 حرفيًا: `/rider/locate-pending` → fix حديث → `/rider/locate-respond`، مع منع أثناء الاستراحة ومنع في الخلفية.
 - sha256: bcd21eb2bf91f992250704cf88a7f4ffcf9e57b206649b84358d59cd67788218
+
+## Build 007 — 2026-12-22 — نسخة debug (debuggable + versionName 1.0-debug)
+- للاختبار على جهاز سحابي فقط. نفس الكود ونفس التوقيع.
+- sha256: d9912e8761ec8fb812f63261322ab0810831fe17b784ec13d5b863ff23c0062a
