@@ -164,6 +164,8 @@
 
     :body_ready
 
+    const-string v2, "RiderAlarm"
+
     invoke-virtual {v1, p1, v0, p2, v3}, Ldev/togo/rider/offlinemap/Notifications;->shift(Landroid/content/Context;ILjava/lang/String;Ljava/lang/String;)Ldev/togo/rider/offlinemap/Notifications$PostResult;
 
     move-result-object p1

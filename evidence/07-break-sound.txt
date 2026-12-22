@@ -1,0 +1,38 @@
+# Build 005 - real break alarm sound - 2026-12-22 11:35:13Z
+
+```
+== sha256 ==
+02332ddbae05efa0b42201ec851b03283ba7a60e9047afce4dbfbba45fbdaae2  dist/rider-18264-signed.apk
+
+== package / version ==
+package: name='dev.togo.rider.offlinemap' versionCode='18264' versionName='1.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+minSdkVersion:'24'
+
+== manifest (ignoring source line numbers) ==
+identical
+
+== resources (IDs, names, values; file paths and PUBLIC flags ignored) ==
+reference entries: 2870  built entries: 2872
+DIFFERS:
+738a739
+>       () (file) res/FILE
+2826a2828
+>     resource 0x7f0a0001 raw/togo_alarm
+2865c2867
+<   type raw id=0a entryCount=1
+---
+>   type raw id=0a entryCount=2
+
+== assets and native libraries (byte hashes) ==
+192 files checked, 0 problems
+
+```
+
+## The new raw asset and the channel sound code
+```
+   365298  2026-12-22 13:35   res/raw/togo_alarm.wav
+invoke-virtual {v1, v2, v3, v0}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+invoke-virtual {v5, v0, v1}, Landroid/app/NotificationChannel;->setSound(Landroid/net/Uri;Landroid/media/AudioAttributes;)V
+invoke-virtual {p1, v5}, Landroid/app/NotificationManager;->createNotificationChannel(Landroid/app/NotificationChannel;)V
+invoke-virtual {p1, v1}, Landroid/app/NotificationManager;->createNotificationChannel(Landroid/app/NotificationChannel;)V
+```

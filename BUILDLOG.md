@@ -66,3 +66,15 @@ Format: what was built, why, with what, what came out, how it was checked.
 **Checked.** Build + sign + `tools/verify.sh` + presence of the new methods and the `break1` channel string in the built dex (`evidence/06-break-channel.txt`).
 
 **Not done.** Not installed, not published. Needs a phone test for the sound and the notification appearing.
+
+## Build 005 - 2026-12-22 - real break alarm sound
+
+**Why.** 478 plays `togo_alarm.wav` on the break channel; the native build used the system default.
+
+**What.** `res/raw/togo_alarm.wav` copied byte-for-byte from 478, and `ShiftAlarm.ensureBreakChannel` sets it as the channel sound.
+
+**Gate.** `node scripts/check-readme.mjs` passed with code hash `b8b6f593e522cf5ce94f83069f821a88b009ef39df48acdea5580f0755de342c`.
+
+**Checked.** Build + sign + `tools/verify.sh` (resources 2871 vs 2870, the one new raw file is the only difference) + `evidence/07-break-sound.txt`.
+
+**Not done.** Not installed, not published. Needs a phone test for the sound itself.
