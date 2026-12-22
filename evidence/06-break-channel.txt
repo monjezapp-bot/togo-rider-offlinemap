@@ -1,0 +1,33 @@
+# Build 004 - separate break1 channel - 2026-12-22 11:33:16Z
+
+```
+== sha256 ==
+840a1d40d66ff4ef3a6d6cbe624bebe2c7b993d3af9398f0a0174f2c8ebabc19  dist/rider-18264-signed.apk
+
+== package / version ==
+package: name='dev.togo.rider.offlinemap' versionCode='18264' versionName='1.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+minSdkVersion:'24'
+
+== manifest (ignoring source line numbers) ==
+identical
+
+== resources (IDs, names, values; file paths and PUBLIC flags ignored) ==
+reference entries: 2870  built entries: 2870
+identical
+
+== assets and native libraries (byte hashes) ==
+192 files checked, 0 problems
+
+== app code (smali of the built APK vs the reference decode) ==
+```
+
+## New notification path in the built APK
+```
+Notifications$PostResult;
+ShiftAlarm.smali:.method public final breakCancel(Landroid/content/Context;)V
+ShiftAlarm.smali:.method public final breakSchedule(Landroid/content/Context;J)Z
+ShiftAlarm.smali:.method public final ensureBreakChannel(Landroid/content/Context;)V
+      1 /tmp/tmp.S0mlIwBP5J/dec/smali/dev/togo/rider/offlinemap/Notifications.smali:"break1"
+      1 /tmp/tmp.S0mlIwBP5J/dec/smali/dev/togo/rider/offlinemap/ShiftAlarm.smali:"break1"
+Notifications;->breakAt
+```

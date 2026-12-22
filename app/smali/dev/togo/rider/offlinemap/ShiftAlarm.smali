@@ -1436,6 +1436,8 @@
 
     invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
 
+    invoke-virtual {p0, p1}, Ldev/togo/rider/offlinemap/ShiftAlarm;->ensureBreakChannel(Landroid/content/Context;)V
+
     move-object v0, p0
 
     move-object v1, p1
@@ -1507,6 +1509,91 @@
     invoke-virtual {v0, v1}, Landroid/app/AlarmManager;->cancel(Landroid/app/PendingIntent;)V
 
     invoke-virtual {v1}, Landroid/app/PendingIntent;->cancel()V
+
+    return-void
+.end method
+
+.method public final ensureBreakChannel(Landroid/content/Context;)V
+    .locals 4
+
+    const-string v0, "context"
+
+    invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+
+    .line 45
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x1a
+
+    if-ge v0, v1, :cond_0
+
+    return-void
+
+    .line 46
+    :cond_0
+    const-class v0, Landroid/app/NotificationManager;
+
+    invoke-virtual {p1, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Landroid/app/NotificationManager;
+
+    if-nez p1, :cond_1
+
+    return-void
+
+    .line 47
+    :cond_1
+    const-string v0, "break1"
+
+    invoke-virtual {p1, v0}, Landroid/app/NotificationManager;->getNotificationChannel(Ljava/lang/String;)Landroid/app/NotificationChannel;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_2
+
+    return-void
+
+    .line 48
+    :cond_2
+    new-instance v1, Landroid/app/NotificationChannel;
+
+    const-string v2, "\u062a\u0646\u0628\u064a\u0647 \u0646\u0647\u0627\u064a\u0629 \u0627\u0644\u0627\u0633\u062a\u0631\u0627\u062d\u0629"
+
+    check-cast v2, Ljava/lang/CharSequence;
+
+    const/4 v3, 0x4
+
+    invoke-direct {v1, v0, v2, v3}, Landroid/app/NotificationChannel;-><init>(Ljava/lang/String;Ljava/lang/CharSequence;I)V
+
+    .line 49
+    const-string v0, "\u0645\u0646\u0628\u0647 \u0628\u0639\u062f \u0663\u0660 \u062f\u0642\u064a\u0642\u0629 \u0645\u0646 \u0628\u062f\u0627\u064a\u0629 \u0627\u0644\u0627\u0633\u062a\u0631\u0627\u062d\u0629"
+
+    invoke-virtual {v1, v0}, Landroid/app/NotificationChannel;->setDescription(Ljava/lang/String;)V
+
+    const/4 v0, 0x1
+
+    .line 50
+    invoke-virtual {v1, v0}, Landroid/app/NotificationChannel;->enableVibration(Z)V
+
+    const/4 v2, 0x0
+
+    .line 51
+    invoke-virtual {v1, v2}, Landroid/app/NotificationChannel;->setBypassDnd(Z)V
+
+    .line 52
+    invoke-virtual {v1, v0}, Landroid/app/NotificationChannel;->setLockscreenVisibility(I)V
+
+    .line 54
+    invoke-virtual {p1, v1}, Landroid/app/NotificationManager;->createNotificationChannel(Landroid/app/NotificationChannel;)V
+
+    .line 55
+    const-string p1, "RiderAlarm"
+
+    const-string v0, "alarm-channel created id=break1 importance=high sound=default reason=no-asset"
+
+    invoke-static {p1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
 
     return-void
 .end method

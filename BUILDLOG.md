@@ -54,3 +54,15 @@ Format: what was built, why, with what, what came out, how it was checked.
 **Checked.** Build + sign + `tools/verify.sh` + round-trip of the patched classes (see `evidence/05-break-reminder.txt`).
 
 **Not done.** Not installed, not published. Needs a phone test: the reminder must ring with the app closed, and must be cancelled on break end.
+
+## Build 004 - 2026-12-22 - separate break1 notification channel
+
+**Why.** 478 posts the break reminder on its own channel `break1`, not the shift channel.
+
+**What.** `ShiftAlarm.ensureBreakChannel` (channel `break1`), `Notifications.breakAt` (same notification path, channel `break1`), receiver routes break reminders to it.
+
+**Gate.** `node scripts/check-readme.mjs` passed with code hash `c294cef7cfae35cdde99973423fe28137ddf98d59886938390582c07d2335d40`.
+
+**Checked.** Build + sign + `tools/verify.sh` + presence of the new methods and the `break1` channel string in the built dex (`evidence/06-break-channel.txt`).
+
+**Not done.** Not installed, not published. Needs a phone test for the sound and the notification appearing.
