@@ -78,3 +78,12 @@
 | PT410 / expired → خلص | — | نفسه |
 
 غير متحقق: كله محتاج تجربة على تليفون (قراءة الموقع، وصول الرد، الرفض).
+
+## ٨) جرد المسارات: 478 (ويب) مقابل 18264 (نيتف) — 22 ديسمبر
+18264 مش بينادي نفس مسارات الويب. البوابة عنده `/read` و`/action` و`/plan/…` وبتبعتها **اسم العملية** (`rider_*`). فمقارنة المسارات الحرفية مضللة؛ المقارنة الصح على أسماء العمليات.
+
+**أسماء موجودة في 18264:** `rider_day_open`, `rider_accounting_periods`, `rider_period_archive`, `rider_period_movements`, `rider_period_opening`, `rider_presence_report`, `rider_report`, `rider_report_receipt`, `rider_request_shift_extension`, `rider_route_snapshot`, `rider_shift_ack`, `rider_shift_card`, `rider_shift_start`, `rider_success_counter`, `rider_update`, `rider_update_download`, `rider_v2_notifications`, `rider_v2_notification_mark`, `rider_v2_shift_end`, `rider_wallet_history`, `rider_weekly_rating_score`, `rider_work_permission_extension`, `rider_locate_pending`, `rider_locate_respond`.
+
+**مسارات 478 اللي ملقيتلهاش اسم مطابق (محتاجة مراجعة سطر بسطر، مش بالضرورة ناقصة):** `/rider/assignments`, `/rider/held`, `/rider/other`, `/rider/pings`, `/rider/progress`, `/rider/route-home-save`, `/rider/trip-decision`, `/rider/work-state`, `/rider/wallet`, `/rider/warehouse-receive`, `/rider/stop-arrive`, `/rider/shift`.
+
+بعضها موجود كدوال مكتوبة في الكود (`stopArrive`, `warehouseReceive`, `claimSupport`, `state`, `courierState`) وبتستخدم مسار مختلف، وبعضها بيتغطى من `state()` اللي بيرجّع الحالة كلها مرة واحدة. المراجعة دي شغل قراءة بس.
