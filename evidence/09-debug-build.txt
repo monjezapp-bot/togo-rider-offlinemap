@@ -14,3 +14,6 @@ ABIs: arm64-v8a, armeabi-v7a, x86, x86_64 (libmaplibre.so لكل واحدة)
 التوقيع: نفس مفتاح Rider (845d656b...48b8)
 
 الملف: /downloads/rider-18264-debug.apk
+Release: https://github.com/monjezapp-bot/togo-rider-offlinemap/releases/tag/v18264-debug
+Asset (direct): https://github.com/monjezapp-bot/togo-rider-offlinemap/releases/download/v18264-debug/rider-18264-debug.apk
+تحقق: HTTP 200، content-length 79,510,132، content-type application/vnd.android.package-archive، أول بايتات PK
